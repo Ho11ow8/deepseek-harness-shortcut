@@ -92,6 +92,35 @@ dsh plugin --profile web add file:D:\DeepseekHarness\deepseek-harness-shortcut
 | `command` | `npx --yes @deepseek-ai/dsh web` | 启动服务的命令 |
 | `waitSeconds` | `30` | 等待服务就绪的最长秒数 |
 
+### 更换图标
+
+两种方式使用你自己的图标：
+
+**方式 A：把图标放进工作区（最简单）**
+
+1. 将你的图标（`.ico` 或 `.png`）复制到工作区（运行 `dsh web` 的目录，例如 `D:\DeepseekHarness`）；
+2. 重新运行命令：
+
+```
+/desktop-shortcut
+```
+
+插件会自动使用工作区中找到的第一个 `.ico`/`.png`。如果存在多个图标，请先删除旧的，或确保你的新图标排序在前。
+
+**方式 B：用 `iconPath` 指定确切路径**
+
+在插件配置中设置 `iconPath`：
+
+```yaml
+- id: desktop-shortcut
+  config:
+    iconPath: 'D:\my-icons\my-custom.ico'
+```
+
+然后重启 `dsh web`，重新运行 `/desktop-shortcut`。
+
+> 更换图标后如果桌面仍显示旧图标，请刷新桌面（按 **F5**）或右键桌面 → 刷新——Windows 会缓存图标。建议使用 `.ico` 格式，各种尺寸下渲染都清晰。
+
 ## 发布
 
 ### 发布到 GitHub
