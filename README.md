@@ -1,12 +1,12 @@
 # deepseek-harness-shortcut
 
 <p align="center">
-  <img src="assets/icon.png" alt="DeepSeek Harness shortcut icon" width="128">
+  <img src="assets/icon.jpg" alt="DeepSeek Harness shortcut icon" width="128">
 </p>
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plugin that creates a **desktop shortcut to start or open your local DSH web UI with one click** (Windows).
 
-The shortcut icon: [assets/icon.png](assets/icon.png) · [assets/icon.ico](assets/icon.ico)
+The shortcut icon: [assets/icon.jpg](assets/icon.jpg) · [assets/icon.ico](assets/icon.ico)
 
 Double-clicking the shortcut:
 
