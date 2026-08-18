@@ -73,16 +73,6 @@ Override any key through a later patch row in the profile's `cordis.patch.yml`:
 | `command` | `npx --yes @deepseek-ai/dsh web` | Command that starts the service |
 | `waitSeconds` | `30` | Max seconds to wait for the service |
 
-## Development
-
-```sh
-# pack (dry-run publish artifact)
-npm pack
-
-# or install from a local checkout into the web profile
-dsh plugin --profile web add file:./deepseek-harness-shortcut
-```
-
 ## Publish
 
 ### To GitHub
