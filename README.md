@@ -20,7 +20,7 @@ Double-clicking the shortcut:
 ### From GitHub
 
 ```sh
-dsh plugin --profile web add github:YOUR_GITHUB_USERNAME/deepseek-harness-shortcut
+dsh plugin --profile web add github:Ho11ow8/deepseek-harness-shortcut
 ```
 
 ### From npm
@@ -92,14 +92,14 @@ git init
 git add .
 git commit -m "Initial release"
 git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/deepseek-harness-shortcut.git
+git remote add origin https://github.com/Ho11ow8/deepseek-harness-shortcut.git
 git push -u origin main
 ```
 
 Then anyone can install with:
 
 ```sh
-dsh plugin --profile web add github:YOUR_GITHUB_USERNAME/deepseek-harness-shortcut
+dsh plugin --profile web add github:Ho11ow8/deepseek-harness-shortcut
 ```
 
 > Tip: tag releases with `git tag v0.1.0 && git push --tags` so users can pin versions.
