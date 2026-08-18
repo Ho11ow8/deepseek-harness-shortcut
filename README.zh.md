@@ -47,6 +47,23 @@ dsh plugin --profile web add file:D:\DeepseekHarness\deepseek-harness-shortcut
 
 > Bundle 自动激活：`dsh plugin` 会把声明了 `dsh.bundle` 的依赖自动追加到 profile 的 `dsh.profile.bundles` 层栈中。（参见 `dsh --help` / `dsh plugin --help`。）
 
+## 生成说明
+
+插件**不内置现成的启动脚本**——运行 `/desktop-shortcut` 会在你的电脑上**现场生成**以下文件：
+
+| 生成的文件 | 位置 | 作用 |
+|---|---|---|
+| `start-dsh.bat` | 工作区（或 `launcherDir`） | 智能启动脚本：检测端口 3080 → 服务已在运行则直接打开浏览器，否则启动服务并等待就绪 |
+| `DeepSeek Harness.lnk` | 桌面 | 双击时运行 `start-dsh.bat` 的快捷方式 |
+
+图标解析优先级（命中即止）：
+
+1. 配置中的 `iconPath`（如果设置了）；
+2. `launcherDir` 中找到的第一个 `.ico`/`.png`；
+3. 插件自带的 `assets/icon.ico`（随插件一起分发）——即使没有自己的图标，每个用户也能获得好看的默认图标。
+
+随时可以重新运行 `/desktop-shortcut` 刷新快捷方式（例如修改配置或更换图标后）。
+
 ## 配置
 
 在 profile 的 `cordis.patch.yml` 中通过后续 patch 行覆盖任意配置项：

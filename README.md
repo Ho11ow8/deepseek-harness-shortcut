@@ -47,6 +47,23 @@ A `start-dsh.bat` launcher is written to your workspace and a `DeepSeek Harness.
 
 > Bundle activation is automatic: `dsh plugin` appends any dependency that declares `dsh.bundle` to the profile's `dsh.profile.bundles` layer stack. (See `dsh --help` / `dsh plugin --help`.)
 
+## What it generates
+
+The plugin does not ship a pre-built launcher — running `/desktop-shortcut` generates the files on your machine:
+
+| Generated file | Location | Purpose |
+|---|---|---|
+| `start-dsh.bat` | your workspace (or `launcherDir`) | Smart launcher: checks port 3080 → opens the browser if the service is already running, otherwise starts it and waits until ready |
+| `DeepSeek Harness.lnk` | your desktop | Shortcut that runs `start-dsh.bat` when double-clicked |
+
+Icon resolution (first match wins):
+
+1. `iconPath` from your config, if set;
+2. the first `.ico`/`.png` found in `launcherDir`;
+3. the plugin's bundled `assets/icon.ico` (shipped with the package) — so every user gets a nice icon even without their own.
+
+Re-run `/desktop-shortcut` any time to refresh the shortcut (e.g. after changing the config or the icon).
+
 ## Configuration
 
 Override any key through a later patch row in the profile's `cordis.patch.yml`:
