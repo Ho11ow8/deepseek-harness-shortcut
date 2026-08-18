@@ -1,6 +1,12 @@
 # deepseek-harness-shortcut
 
+<p align="center">
+  <img src="assets/icon.png" alt="DeepSeek Harness shortcut icon" width="128">
+</p>
+
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plugin that creates a **desktop shortcut to start or open your local DSH web UI with one click** (Windows).
+
+The shortcut icon: [assets/icon.png](assets/icon.png) · [assets/icon.ico](assets/icon.ico)
 
 Double-clicking the shortcut:
 
@@ -21,12 +27,6 @@ Double-clicking the shortcut:
 
 ```sh
 dsh plugin --profile web add github:Ho11ow8/deepseek-harness-shortcut
-```
-
-### From npm
-
-```sh
-dsh plugin --profile web add deepseek-harness-shortcut
 ```
 
 ### From a local checkout
@@ -103,13 +103,6 @@ dsh plugin --profile web add github:Ho11ow8/deepseek-harness-shortcut
 ```
 
 > Tip: tag releases with `git tag v0.1.0 && git push --tags` so users can pin versions.
-
-### To npm
-
-```sh
-npm login
-npm publish
-```
 
 ## License
 
