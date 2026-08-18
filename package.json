@@ -1,7 +1,7 @@
 {
   "name": "deepseek-harness-shortcut",
   "description": "DeepSeek Harness plugin: create a desktop shortcut that starts or opens the local DSH web UI with one click (Windows)",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publishConfig": {
     "access": "public"
   },
