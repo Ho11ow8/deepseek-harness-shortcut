@@ -1,5 +1,7 @@
 # deepseek-harness-shortcut
 
+English | [中文](README.zh.md)
+
 <p align="center">
   <img src="assets/icon.jpg" alt="DeepSeek Harness shortcut icon" width="128">
 </p>
