@@ -1,0 +1,24 @@
+# deepseek-harness-shortcut bundle patch: inserts the desktop-shortcut plugin row
+# into any profile that declares this package in dsh.profile.bundles.
+#
+# The config below is the plugin's default configuration. Users may override
+# any key by adding a later patch row (e.g. in the profile's
+# cordis.patch.yml) with the same id:
+#
+#   - id: desktop-shortcut
+#     config:
+#       shortcutName: My Harness
+#       iconPath: 'C:\icons\my.ico'
+
+- insert:
+    - id: desktop-shortcut
+      name: 'deepseek-harness-shortcut'
+      config:
+        shortcutName: 'DeepSeek Harness'
+        url: 'http://127.0.0.1:3080'
+        port: 3080
+        iconPath: ''
+        launcherDir: ''
+        workdir: ''
+        command: 'npx --yes @deepseek-ai/dsh web'
+        waitSeconds: 30
