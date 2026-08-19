@@ -64,6 +64,31 @@ Icon resolution (first match wins):
 
 Re-run `/desktop-shortcut` any time to refresh the shortcut (e.g. after changing the config or the icon).
 
+## Slow startup? Switch to a China npm mirror
+
+The launcher starts the service with `npx --yes @deepseek-ai/dsh web`. On every launch, npx
+contacts the npm registry to resolve the `@deepseek-ai/dsh` version. When your access to
+`registry.npmjs.org` is slow or unstable (common in China), this step can take several
+seconds — or much longer when the connection is reset and npm retries with backoff.
+
+Point npm at a China-based mirror (npmmirror.com — Alibaba's sync of the official registry):
+
+```sh
+npm config set registry https://registry.npmmirror.com
+```
+
+This writes `registry=https://registry.npmmirror.com` to your **user-level** `.npmrc`
+(`C:\Users\<you>\.npmrc` on Windows), so all npm/npx commands you run use the mirror.
+Verify with `npm config get registry`.
+
+- Package contents are identical — npmmirror mirrors the official registry; your local npm cache stays valid.
+- New releases can lag the official registry by a few minutes to hours.
+- Revert with: `npm config set registry https://registry.npmjs.org/`.
+
+> The mirror only speeds up the npx network step before DSH boots. Once the service is
+> running, the browser loads everything from `127.0.0.1:3080`, which has nothing to do
+> with the registry.
+
 ## Configuration
 
 Override any key through a later patch row in the profile's `cordis.patch.yml`:

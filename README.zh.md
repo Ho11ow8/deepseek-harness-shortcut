@@ -64,6 +64,24 @@ dsh plugin --profile web add file:D:\DeepseekHarness\deepseek-harness-shortcut
 
 随时可以重新运行 `/desktop-shortcut` 刷新快捷方式（例如修改配置或更换图标后）。
 
+## 启动慢？切换到国内 npm 镜像源
+
+启动脚本用 `npx --yes @deepseek-ai/dsh web` 启动服务，而 npx 每次启动都要联网到 npm 仓库解析 `@deepseek-ai/dsh` 的版本。如果你的网络访问 `registry.npmjs.org` 很慢或不稳定（国内很常见），这一步可能要花好几秒——赶上连接被重置、npm 退避重试时会拖得更久。
+
+把 npm 源切换到国内镜像（npmmirror.com，阿里巴巴维护的 npmjs.org 官方同步镜像）：
+
+```sh
+npm config set registry https://registry.npmmirror.com
+```
+
+该命令会把 `registry=https://registry.npmmirror.com` 写入你的**用户级** `.npmrc`（Windows 下为 `C:\Users\<你的用户名>\.npmrc`），之后你所有的 npm/npx 操作都会走镜像。可用 `npm config get registry` 验证。
+
+- 包内容与官方完全一致（镜像同步 npmjs.org），本地 npm 缓存依然有效；
+- 新版本发布后，镜像同步可能有几分钟到几小时的延迟；
+- 想恢复官方源：`npm config set registry https://registry.npmjs.org/`。
+
+> 镜像只加速 dsh 启动前的 npx 联网步骤，不影响 web UI 本身：服务启动后，浏览器加载的全部资源都来自本地 `127.0.0.1:3080`，与 registry 无关。
+
 ## 配置
 
 在 profile 的 `cordis.patch.yml` 中通过后续 patch 行覆盖任意配置项：
