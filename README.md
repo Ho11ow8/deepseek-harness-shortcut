@@ -146,27 +146,6 @@ Then restart `dsh web` and re-run `/desktop-shortcut`.
 
 > If the desktop still shows the old icon after changing it, refresh the desktop (press **F5**) or right-click the desktop → Refresh — Windows caches icons. `.ico` is recommended for crisp rendering at all sizes.
 
-## Publish
-
-### To GitHub
-
-```sh
-git init
-git add .
-git commit -m "Initial release"
-git branch -M main
-git remote add origin https://github.com/Ho11ow8/deepseek-harness-shortcut.git
-git push -u origin main
-```
-
-Then anyone can install with:
-
-```sh
-dsh plugin --profile web add github:Ho11ow8/deepseek-harness-shortcut
-```
-
-> Tip: tag releases with `git tag v0.1.0 && git push --tags` so users can pin versions.
-
 ## License
 
 MIT

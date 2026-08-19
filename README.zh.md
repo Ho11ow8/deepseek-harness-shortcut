@@ -139,27 +139,6 @@ npm config set registry https://registry.npmmirror.com
 
 > 更换图标后如果桌面仍显示旧图标，请刷新桌面（按 **F5**）或右键桌面 → 刷新——Windows 会缓存图标。建议使用 `.ico` 格式，各种尺寸下渲染都清晰。
 
-## 发布
-
-### 发布到 GitHub
-
-```sh
-git init
-git add .
-git commit -m "Initial release"
-git branch -M main
-git remote add origin https://github.com/Ho11ow8/deepseek-harness-shortcut.git
-git push -u origin main
-```
-
-发布后，任何人都可以通过以下命令安装：
-
-```sh
-dsh plugin --profile web add github:Ho11ow8/deepseek-harness-shortcut
-```
-
-> 提示：使用 `git tag v0.1.0 && git push --tags` 打版本标签，用户即可固定版本安装。
-
 ## License
 
 MIT
